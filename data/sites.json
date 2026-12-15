@@ -1,6 +1,20 @@
 {
   "title": "Hub Grile ASE",
   "subtitle": "Toate site-urile mele de grile, într-un singur loc",
+  "resources": [
+    {
+      "title": "Comunitatea CSIE pe Discord",
+      "note": "Alătură-te comunității CSIE de studenți",
+      "url": "https://discord.gg/nktDnnTQCh",
+      "kind": "discord"
+    },
+    {
+      "title": "Arhiva de materiale ASE",
+      "note": "ase-index.danubelabs.net",
+      "url": "https://ase-index.danubelabs.net",
+      "kind": "archive"
+    }
+  ],
   "sites": [
     {
       "slug": "sgbd",

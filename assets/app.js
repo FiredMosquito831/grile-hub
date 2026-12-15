@@ -93,6 +93,22 @@
             '</article>';
     }
 
+    function renderResources(resources) {
+        var box = $('#resources');
+        if (!box || !resources || !resources.length) return;
+        var icons = {
+            discord: '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.3.6c1.6.4 2.4 1 2.4 1a14.3 14.3 0 0 0-11 0s.8-.6 2.4-1L8.6 3a19.8 19.8 0 0 0-4.9 1.4C1 8.5.4 12.5.7 16.4a20 20 0 0 0 6 3l.8-1.4a13 13 0 0 1-2-1l.5-.4a14.3 14.3 0 0 0 12 0l.5.4a13 13 0 0 1-2 1l.8 1.4a20 20 0 0 0 6-3c.4-4.5-.6-8.5-3-12ZM8.7 14.2c-1 0-1.7-.9-1.7-1.9s.8-1.9 1.7-1.9 1.7.9 1.7 1.9-.8 1.9-1.7 1.9Zm6.6 0c-1 0-1.7-.9-1.7-1.9s.8-1.9 1.7-1.9 1.7.9 1.7 1.9-.8 1.9-1.7 1.9Z"/></svg>',
+            archive: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1"></rect><path d="M5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8"></path><path d="M10 12h4"></path></svg>'
+        };
+        box.innerHTML = resources.map(function (r) {
+            var kind = r.kind || 'archive';
+            return '<a class="resource resource-' + esc(kind) + '" href="' + esc(r.url) + '" target="_blank" rel="noopener">' +
+                '<span class="resource-icon">' + (icons[kind] || icons.archive) + '</span>' +
+                '<span class="resource-text"><strong>' + esc(r.title) + '</strong><small>' + esc(r.note || r.url) + '</small></span>' +
+                '</a>';
+        }).join('');
+    }
+
     function render() {
         var visible = state.sites.filter(matches);
         $('#grid').innerHTML = visible.length
@@ -160,6 +176,7 @@
             $('#footer-left').textContent = state.sites.length + ' site-uri de grile · ' + new Date().getFullYear();
             renderChips();
             render();
+            renderResources(data.resources);
         })
         .catch(function (err) {
             $('#grid').innerHTML = '<div class="empty">Nu am putut încărca <code>data/sites.json</code> (' +
