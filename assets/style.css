@@ -173,42 +173,52 @@ footer a { color: inherit; }
 }
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-/* resurse (Discord / arhiva) - sus, in header, mari si clare */
+/* resurse (Discord / arhiva) - sus, in header, butoane mari profesionale (stil ase-index) */
 .resources {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
     gap: 14px;
     margin: 22px 0 6px;
 }
-.resource {
+.resource.resource-btn {
     display: flex;
     align-items: center;
     gap: 14px;
-    padding: 16px 18px;
-    border-radius: 16px;
+    min-height: 64px;
+    padding: 14px 16px;
+    border-radius: 14px;
     text-decoration: none;
-    color: inherit;
-    border: 1px solid var(--border);
-    background: var(--surface);
-    box-shadow: var(--shadow);
-    transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease;
+    color: #fff;
+    border: 1px solid transparent;
+    box-shadow: 0 2px 10px -4px rgba(16, 24, 40, .35);
+    transition: transform .15s ease, box-shadow .15s ease, filter .15s ease;
 }
-.resource:hover { transform: translateY(-2px); }
-.resource-icon {
-    width: 48px; height: 48px; border-radius: 14px;
+.resource.resource-btn:hover { transform: translateY(-2px); filter: brightness(1.07); box-shadow: 0 10px 26px -8px rgba(16, 24, 40, .45); }
+.resource.resource-btn:active { transform: translateY(0); }
+.resource.resource-btn .resource-icon {
+    width: 44px; height: 44px; border-radius: 12px;
     display: flex; align-items: center; justify-content: center;
     flex-shrink: 0;
+    background: rgba(255,255,255,.18); color: #fff;
 }
-.resource-icon svg { width: 24px; height: 24px; }
-.resource-text { display: flex; flex-direction: column; line-height: 1.3; min-width: 0; }
-.resource-text strong { font-size: 16px; letter-spacing: -.01em; }
-.resource-text small { color: var(--muted); font-size: 13px; margin-top: 3px; word-break: break-all; }
-.resource-discord { border-color: #5865f255; }
-.resource-discord .resource-icon { background: #5865f2; color: #fff; }
-.resource-discord:hover { border-color: #5865f2; box-shadow: 0 6px 22px -8px #5865f2aa; }
-.resource-archive { border-color: #05966955; }
-.resource-archive .resource-icon { background: #059669; color: #fff; }
-.resource-archive:hover { border-color: #059669; box-shadow: 0 6px 22px -8px #059669aa; }
+.resource.resource-btn .resource-icon svg { width: 24px; height: 24px; }
+.resource.resource-btn .resource-text { display: flex; flex-direction: column; line-height: 1.3; min-width: 0; flex: 1; }
+.resource.resource-btn .resource-text strong { font-size: 16px; font-weight: 800; letter-spacing: -.01em; color: #fff; }
+.resource.resource-btn .resource-text small { color: rgba(255,255,255,.82); font-size: 12.5px; margin-top: 3px; word-break: break-word; }
+.resource.resource-btn .resource-cta {
+    flex-shrink: 0;
+    font-size: 13px; font-weight: 800; letter-spacing: .01em;
+    background: rgba(255,255,255,.16);
+    border: 1px solid rgba(255,255,255,.35);
+    padding: 8px 13px; border-radius: 999px; color: #fff;
+    white-space: nowrap;
+}
+.resource-discord { background: #5865f2; }
+.resource-archive { background: #059669; }
+.resource-drive { background: #7e2a34; }
+@media (max-width: 560px) {
+    .resource.resource-btn .resource-cta { display: none; }
+}
 
 @media (max-width: 560px) {
     header { padding-top: 28px; }
