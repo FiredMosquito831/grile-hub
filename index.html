@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ro">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hub Grile ASE — toate site-urile de grile</title>
+    <meta name="description"
+        content="Hub agregator pentru toate site-urile de grile ASE: SGBD, structuri de date, PEAG, baze de date, ISF, management, ATP, sisteme de operare, statistică, DAM.">
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+
+<body>
+    <div class="wrap">
+        <header>
+            <div class="header-row">
+                <div>
+                    <h1 id="hub-title">Hub Grile ASE</h1>
+                    <p class="subtitle" id="hub-subtitle">Toate site-urile mele de grile, într-un singur loc</p>
+                </div>
+                <button class="theme-btn" id="theme-btn" type="button" title="Comută tema">🌓</button>
+            </div>
+        </header>
+
+        <section class="controls">
+            <div class="search-row">
+                <div class="search-box">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="11" cy="11" r="7"></circle>
+                        <line x1="21" y1="21" x2="16.5" y2="16.5"></line>
+                    </svg>
+                    <input id="search" type="search" placeholder="Caută materie, site sau etichetă…"
+                        autocomplete="off" aria-label="Caută">
+                    <span class="kbd">/</span>
+                </div>
+            </div>
+            <div class="chips" id="chips"></div>
+        </section>
+
+        <p class="count" id="count"></p>
+        <main class="grid" id="grid"></main>
+
+        <footer>
+            <span id="footer-left"></span>
+            <span>Adaugă un site nou: o intrare în <a href="data/sites.json">data/sites.json</a></span>
+        </footer>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="assets/app.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ro">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Redirecționare — Hub Grile ASE</title>
+    <meta name="robots" content="noindex">
+    <link rel="stylesheet" href="assets/style.css">
+    <style>
+        .redirect-box {
+            max-width: 520px;
+            margin: 18vh auto 0;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 28px;
+            text-align: center;
+        }
+        .redirect-box p { color: var(--muted); }
+    </style>
+</head>
+
+<body>
+    <div class="wrap">
+        <div class="redirect-box">
+            <h1 style="font-size:20px;margin-bottom:8px;">Redirecționare…</h1>
+            <p id="msg">Se caută site-ul cerut.</p>
+            <p><a id="manual" class="btn btn-primary" style="display:none;" href="index.html">Înapoi la hub</a></p>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            'use strict';
+            var params = new URLSearchParams(location.search);
+            var slug = params.get('s');
+            var msg = document.getElementById('msg');
+            var manual = document.getElementById('manual');
+
+            function fail(text, href, label) {
+                msg.textContent = text;
+                manual.style.display = 'inline-flex';
+                if (href) { manual.href = href; manual.textContent = label || 'Deschide'; }
+            }
+
+            if (!slug) {
+                fail('Lipsește parametrul ?s=<slug>.', 'index.html', 'Înapoi la hub');
+                return;
+            }
+
+            fetch('data/sites.json', { cache: 'no-cache' })
+                .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+                .then(function (data) {
+                    var site = (data.sites || []).find(function (s) { return s.slug === slug; });
+                    if (!site) {
+                        fail('Nu există niciun site cu slug-ul „' + slug + '”.', 'index.html', 'Înapoi la hub');
+                        return;
+                    }
+                    msg.textContent = 'Te ducem la „' + site.title + '”…';
+                    location.replace(site.url);
+                })
+                .catch(function (err) {
+                    fail('Nu am putut încărca registrul (' + err.message + ').', 'index.html', 'Înapoi la hub');
+                });
+        })();
+    </script>
+</body>
+
+</html>
