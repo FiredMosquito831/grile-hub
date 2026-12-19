@@ -1,0 +1,150 @@
+{
+  "title": "Hub Grile ASE",
+  "subtitle": "Toate site-urile mele de grile, într-un singur loc",
+  "resources": [
+    {
+      "title": "Comunitatea CSIE pe Discord",
+      "note": "Alătură-te comunității CSIE de studenți — discord.gg/bQpGxnaxPu",
+      "url": "https://discord.gg/bQpGxnaxPu",
+      "kind": "discord",
+      "cta": "Întră în comunitate"
+    },
+    {
+      "title": "Arhiva de materiale ASE",
+      "note": "ase-index.danubelabs.net",
+      "url": "https://ase-index.danubelabs.net",
+      "kind": "archive",
+      "cta": "Deschide arhiva"
+    },
+    {
+      "title": "Arhivă Drive — toate materialele",
+      "note": "Toți anii, într-un singur folder Drive",
+      "url": "https://drive.google.com/drive/folders/1pSDQxPjXHqc8AhiBJjgRZztBqukV3lS-?usp=sharing",
+      "kind": "drive",
+      "cta": "Deschide Drive"
+    }
+  ],
+  "sites": [
+    {
+      "slug": "sgbd",
+      "title": "SGBD MCQ Practice",
+      "subject": "Baze de date",
+      "description": "Grile de examen și simulări pe PL/SQL și Oracle, cu mai multe seturi și istoric de răspunsuri.",
+      "url": "https://firedmosquito831.github.io/SGBD-prep-and-site-an2-sem2/",
+      "repo": "SGBD-prep-and-site-an2-sem2",
+      "monogram": "SGBD",
+      "color": "blue",
+      "tags": ["PL/SQL", "Oracle", "simulare"]
+    },
+    {
+      "slug": "baze-de-date",
+      "title": "Databases Exam Quiz",
+      "subject": "Baze de date",
+      "description": "Quiz și simulare de examen pentru baze de date (anul 2, sem. 1), cu explicații și mai multe moduri de lucru.",
+      "url": "https://firedmosquito831.github.io/site-grile-baze-de-date-an-2-sem-1/",
+      "repo": "site-grile-baze-de-date-an-2-sem-1",
+      "monogram": "BD",
+      "color": "cyan",
+      "tags": ["simulare", "examen"]
+    },
+    {
+      "slug": "structuri-de-date",
+      "title": "Data Structures MCQ Practice",
+      "subject": "Structuri de date",
+      "description": "Liste înlănțuite, arbori, tablouri și altele, organizate pe seturi de grile.",
+      "url": "https://firedmosquito831.github.io/structuri-de-date-an-2-sem-2/",
+      "repo": "structuri-de-date-an-2-sem-2",
+      "monogram": "SDD",
+      "color": "violet",
+      "tags": ["seturi multiple"]
+    },
+    {
+      "slug": "atp",
+      "title": "ATP Grile Info ENG",
+      "subject": "Algoritmi (ATP)",
+      "description": "Algoritmi și tehnici de programare (anul 1, sem. 2): grile în engleză.",
+      "url": "https://firedmosquito831.github.io/Alghoritms-ATP-Year1-Semester2/",
+      "repo": "Alghoritms-ATP-Year1-Semester2",
+      "monogram": "ATP",
+      "color": "amber",
+      "tags": ["EN"]
+    },
+    {
+      "slug": "peag",
+      "title": "PEAG MCQ Exam Practice",
+      "subject": "PEAG",
+      "description": "Programare evolutivă și algoritmi genetici: cea mai mare bancă de întrebări dintre site-uri.",
+      "url": "https://firedmosquito831.github.io/peag/",
+      "repo": "peag",
+      "monogram": "PEAG",
+      "color": "red",
+      "tags": ["bancă mare"]
+    },
+    {
+      "slug": "peag-prep2",
+      "title": "Multiple Choice Quiz",
+      "subject": "PEAG",
+      "description": "Prototipul de quiz PEAG (generator simplu), păstrat pentru comparație.",
+      "url": "https://firedmosquito831.github.io/peag-prep2/",
+      "repo": "peag-prep2",
+      "monogram": "P2",
+      "color": "pink",
+      "tags": ["prototip"]
+    },
+    {
+      "slug": "os",
+      "title": "MCQ Test practice for OS",
+      "subject": "Sisteme de operare",
+      "description": "Grile de test pentru sisteme de operare (anul 1, sem. 2), plus materiale PDF.",
+      "url": "https://firedmosquito831.github.io/OS-Year1-Sem2/",
+      "repo": "OS-Year1-Sem2",
+      "monogram": "OS",
+      "color": "emerald",
+      "tags": ["PDF", "EN"]
+    },
+    {
+      "slug": "statistica",
+      "title": "MacroStats Prep",
+      "subject": "Statistică",
+      "description": "Pregătire pentru statistică, cu întrebări organizate pe capitole.",
+      "url": "https://firedmosquito831.github.io/proiect-statistica/",
+      "repo": "proiect-statistica",
+      "monogram": "STAT",
+      "color": "orange",
+      "tags": ["capitole"]
+    },
+    {
+      "slug": "management",
+      "title": "Management Prep Quiz",
+      "subject": "Management",
+      "description": "Quiz de pregătire pentru verificare, în română.",
+      "url": "https://firedmosquito831.github.io/site-management-pregatire-verif-ro/",
+      "repo": "site-management-pregatire-verif-ro",
+      "monogram": "MGMT",
+      "color": "indigo",
+      "tags": ["RO"]
+    },
+    {
+      "slug": "isf",
+      "title": "Simulator Examen ISF",
+      "subject": "Asigurări (ISF)",
+      "description": "Simulator de examen pentru asigurări (ISF).",
+      "url": "https://firedmosquito831.github.io/pregatire-examen-ISF-asigurari/",
+      "repo": "pregatire-examen-ISF-asigurari",
+      "monogram": "ISF",
+      "color": "teal",
+      "tags": ["simulare", "RO"]
+    },
+    {
+      "slug": "dam",
+      "title": "DAM — Grile Examen Android",
+      "subject": "Dispozitive și aplicații mobile",
+      "description": "474 de întrebări Android (oficiale și generate), cu explicații, blocuri de cod și materiale de studiu; interfață RO/EN.",
+      "url": "https://firedmosquito831.github.io/dam-grile/",
+      "repo": "dam-grile",
+      "monogram": "DAM",
+      "color": "lime",
+      "tags": ["Android", "RO/EN", "explicații", "cod", "materiale"]
+    }
+  ]
+}

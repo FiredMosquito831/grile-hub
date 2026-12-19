@@ -6,47 +6,111 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hub Grile ASE — toate site-urile de grile</title>
     <meta name="description"
-        content="Hub agregator pentru toate site-urile de grile ASE: SGBD, structuri de date, PEAG, baze de date, ISF, management, ATP, sisteme de operare, statistică, DAM.">
+        content="Hub pentru toate site-urile de grile ASE: SGBD, structuri de date, PEAG, baze de date, ISF, management, algoritmi, sisteme de operare, statistică, DAM. Comunitatea CSIE pe Discord și arhiva completă de materiale.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Montserrat:wght@400;500;600;700;800&display=swap">
     <link rel="stylesheet" href="assets/style.css">
 </head>
 
 <body>
-    <div class="wrap">
-        <header>
-            <div class="header-row">
-                <div>
-                    <h1 id="hub-title">Hub Grile ASE</h1>
-                    <p class="subtitle" id="hub-subtitle">Toate site-urile mele de grile, într-un singur loc</p>
-                </div>
-                <button class="theme-btn" id="theme-btn" type="button" title="Comută tema">🌓</button>
-            </div>
-            <div class="resources" id="resources"></div>
-        </header>
+    <a class="skip-link" href="#main">Sari la conținut</a>
 
-        <section class="controls">
-            <div class="search-row">
-                <div class="search-box">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                        stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <circle cx="11" cy="11" r="7"></circle>
-                        <line x1="21" y1="21" x2="16.5" y2="16.5"></line>
-                    </svg>
-                    <input id="search" type="search" placeholder="Caută materie, site sau etichetă…"
-                        autocomplete="off" aria-label="Caută">
-                    <span class="kbd">/</span>
-                </div>
+    <header class="topbar">
+        <a class="brand" href="index.html" aria-label="Hub Grile ASE">
+            <span class="brand-mark" aria-hidden="true">HG</span>
+            <span><strong>Hub Grile ASE</strong><small>Toate site-urile de grile</small></span>
+        </a>
+        <nav class="top-actions" aria-label="Acțiuni">
+            <a class="icon-btn archive-btn" href="https://drive.google.com/drive/folders/1Vy830AyVU_oGAq37ZbhRlUycUmKCEc9a?usp=drive_link"
+                target="_blank" rel="noopener" aria-label="Arhivă completă (toți anii)" title="Arhivă completă — toți anii">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>
+            </a>
+            <a class="icon-btn discord-btn" href="https://discord.gg/bQpGxnaxPu" target="_blank" rel="noopener"
+                aria-label="Comunitatea Discord" title="Intră pe Discord">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>
+            </a>
+            <button class="icon-btn" id="themeToggle" aria-label="Schimbă tema" title="Schimbă tema">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v2m0 14v2M3 12h2m14 0h2M5.64 5.64l1.42 1.42m9.88 9.88 1.42 1.42m0-12.72-1.42 1.42M7.06 16.94l-1.42 1.42M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z"/></svg>
+            </button>
+        </nav>
+    </header>
+
+    <main id="main">
+        <section class="hero shell">
+            <div class="eyebrow">Bibliotecă de grile pentru facultate</div>
+            <h1>Toate grilele mele,<br><em>într-un singur hub.</em></h1>
+            <p>Site-urile de grile pentru fiecare materie, cu seturi multiple, explicații și moduri de examen sau practică — organizate pe materii, într-un singur loc.</p>
+            <div class="search-wrap">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                <label class="sr-only" for="search">Caută site-uri de grile</label>
+                <input id="search" type="search" placeholder="Caută o materie, un site sau o etichetă…" autocomplete="off">
+                <kbd>/</kbd>
             </div>
-            <div class="chips" id="chips"></div>
+            <div class="stats" id="stats" aria-live="polite"></div>
         </section>
 
-        <p class="count" id="count"></p>
-        <main class="grid" id="grid"></main>
+        <section class="shell" aria-label="Comunitate">
+            <div class="discord-card">
+                <div class="discord-glyph" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path fill="currentColor" d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>
+                </div>
+                <div class="discord-body">
+                    <div class="eyebrow discord-eyebrow">Comunitate</div>
+                    <h2>Vino pe Discord<span class="discord-pulse" aria-hidden="true"></span></h2>
+                    <p>Ajutor între studenți, sfaturi de la alumni, sesiuni de studiu și schimb de materiale — totul într-un singur loc.</p>
+                    <ul class="discord-perks">
+                        <li>Grile și materiale explicate</li>
+                        <li>Alumni care au trecut prin examene</li>
+                        <li>Studiu împreună pentru sesiune</li>
+                        <li>Anunțuri și discuții</li>
+                    </ul>
+                </div>
+                <a class="discord-cta" href="https://discord.gg/bQpGxnaxPu" target="_blank" rel="noopener">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>
+                    Întră în comunitate
+                </a>
+            </div>
+        </section>
 
-        <footer>
-            <span id="footer-left"></span>
-            <span>Adaugă un site nou: o intrare în <a href="data/sites.json">data/sites.json</a></span>
-        </footer>
-    </div>
+        <section class="shell" aria-label="Arhivă completă">
+            <div class="archive-band">
+                <div class="archive-glyph" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>
+                </div>
+                <div class="archive-body">
+                    <div class="eyebrow archive-eyebrow">Arhivă Drive</div>
+                    <h2>Toată arhiva, pe toți anii</h2>
+                    <p>Toate materialele adunate într-un singur loc — PDF-uri, cod, cursuri, seminarii și sinteze, pentru fiecare an de studiu.</p>
+                    <ul class="archive-perks">
+                        <li>PDF-uri și cursuri</li>
+                        <li>Seminarii și laboratoare</li>
+                        <li>Cod și proiecte</li>
+                        <li>Sinteze și grile</li>
+                    </ul>
+                </div>
+                <a class="archive-cta" href="https://drive.google.com/drive/folders/1Vy830AyVU_oGAq37ZbhRlUycUmKCEc9a?usp=drive_link" target="_blank" rel="noopener">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>
+                    Deschide arhiva completă
+                </a>
+            </div>
+        </section>
+
+        <section class="shell hub" aria-label="Site-uri de grile">
+            <div class="hub-head">
+                <h2>Site-urile de grile</h2>
+                <p class="hub-count" id="count"></p>
+            </div>
+            <div class="chips" id="chips"></div>
+            <div class="grid" id="grid"></div>
+        </section>
+    </main>
+
+    <footer class="site-footer shell">
+        <span id="footer-left"></span>
+        <span class="muted">Site nou: o intrare în <a href="data/sites.json">data/sites.json</a></span>
+    </footer>
 
     <div class="toast" id="toast"></div>
 
