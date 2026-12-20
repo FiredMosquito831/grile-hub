@@ -105,6 +105,15 @@
             <div class="chips" id="chips"></div>
             <div class="grid" id="grid"></div>
         </section>
+        <dialog id="previewDialog" class="preview-dialog" aria-label="Live preview">
+            <div class="preview-head">
+                <div><small>LIVE PREVIEW</small><strong id="previewTitle"></strong></div>
+                <div class="preview-actions"><a id="previewOpen" class="btn secondary" target="_blank" rel="noopener">Deschide în tab nou</a><button class="icon-btn" id="previewClose" aria-label="Închide preview" title="Închide">×</button></div>
+            </div>
+            <div class="preview-note">Unele site-uri blochează afișarea în iframe. Dacă preview-ul nu apare, folosește „Deschide în tab nou”.</div>
+            <iframe id="previewFrame" title="Live preview" loading="lazy" sandbox="allow-scripts allow-forms allow-same-origin allow-popups"></iframe>
+        </dialog>
+
     </main>
 
     <footer class="site-footer shell">

@@ -76,6 +76,7 @@
             (tags ? '  <div class="tags">' + tags + '</div>' : '') +
             '  <div class="card-actions">' +
             '    <a class="btn primary" href="' + esc(s.url) + '" target="_blank" rel="noopener">Deschide site-ul</a>' +
+            '    <button type="button" class="btn secondary" data-preview="' + esc(s.slug) + '" data-title="' + esc(s.title) + '" title="Live preview">◫ Preview</button>' +
             '    <button type="button" class="btn secondary" data-copy="' + esc(s.slug) + '">Copiază link</button>' +
             '  </div>' +
             '</article>';
@@ -119,12 +120,33 @@
             render();
             return;
         }
+        var pv = ev.target.closest('[data-preview]');
+        if (pv) {
+            var slug = pv.getAttribute('data-preview');
+            var site = state.sites.filter(function (s) { return s.slug === slug; })[0];
+            if (site) openPreview(site.url, pv.getAttribute('data-title') || site.title);
+            return;
+        }
         var cp = ev.target.closest('[data-copy]');
         if (cp) {
             var slug = cp.getAttribute('data-copy');
             copy(goLink(slug), 'Link copiat: go.html?s=' + slug);
         }
     });
+
+    function openPreview(url, title) {
+        $('#previewTitle').textContent = title;
+        $('#previewOpen').href = url;
+        $('#previewFrame').src = url;
+        $('#previewDialog').showModal();
+    }
+
+    var previewClose = function () {
+        $('#previewDialog').close();
+        $('#previewFrame').src = 'about:blank';
+    };
+    $('#previewClose').addEventListener('click', previewClose);
+    $('#previewDialog').addEventListener('close', function () { $('#previewFrame').src = 'about:blank'; });
 
     $('#themeToggle').addEventListener('click', function () {
         var cur = document.documentElement.getAttribute('data-theme');
