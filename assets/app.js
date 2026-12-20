@@ -87,9 +87,9 @@
         state.sites.forEach(function (s) { subjects[s.subject] = true; });
         var nSubj = Object.keys(subjects).length;
         $('#stats').innerHTML =
-            '<span class="stat"><span class="dot"></span><strong>' + state.sites.length + '</strong> site-uri de grile</span>' +
-            '<span class="stat"><span class="dot"></span><strong>' + nSubj + '</strong> materii</span>' +
-            '<span class="stat"><span class="dot"></span><strong>' + new Date().getFullYear() + '</strong> actualizat';
+            '<span class="stat"><span class="dot"></span><strong class="num">' + state.sites.length + '</strong> site-uri de grile</span>' +
+            '<span class="stat"><span class="dot"></span><strong class="num">' + nSubj + '</strong> materii</span>' +
+            '<span class="stat"><span class="dot"></span><strong class="num">' + new Date().getFullYear() + '</strong> actualizat';
     }
 
     function render() {

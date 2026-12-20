@@ -881,3 +881,4 @@ img,svg{max-width:100%}
 .preview-note{font-size:.75rem;line-height:1.5;color:var(--muted);padding:.6rem 1.1rem;border-bottom:1px solid var(--line);background:var(--surface-2)}
 .preview-dialog iframe{width:100%;flex:1 1 auto;min-height:0;border:0;background:#fff;display:block}
 @media (max-width:640px){ .preview-head strong{max-width:40vw} }
+.stat .num{color:var(--accent-ink)}
